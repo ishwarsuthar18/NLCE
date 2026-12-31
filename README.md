@@ -4,7 +4,7 @@ NLCE turns plain English into PowerShell and Git commands. Preview a command wit
 
 ![NLCE terminal demo](https://raw.githubusercontent.com/ishwarsuthar18/NLCE/main/docs/nlce-demo.gif)
 
-[Watch the demo](https://github.com/ishwarsuthar18/NLCE/blob/main/docs/nlce-demo.mp4) · [Report an issue](https://github.com/ishwarsuthar18/NLCE/issues)
+[Visit the NLCE website](https://nlce-web.vercel.app/) · [Watch the demo](https://github.com/ishwarsuthar18/NLCE/blob/main/docs/nlce-demo.mp4) · [Report an issue](https://github.com/ishwarsuthar18/NLCE/issues)
 
 ## Install
 
