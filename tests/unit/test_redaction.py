@@ -2,8 +2,8 @@
 
 from pathlib import Path
 
-from cmdora.context import sanitize_model_context
-from cmdora.safety import redact_sensitive_text
+from nlce.context import sanitize_model_context
+from nlce.safety import redact_sensitive_text
 
 
 def test_redaction_removes_required_secret_types_and_home_paths() -> None:

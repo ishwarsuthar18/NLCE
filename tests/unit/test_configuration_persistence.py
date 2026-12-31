@@ -2,11 +2,11 @@
 
 from pathlib import Path
 
-from cmdora.config import ApplicationConfig, ApplicationConfigStore, RepositoryConfigStore
+from nlce.config import ApplicationConfig, ApplicationConfigStore, RepositoryConfigStore
 
 
 def test_user_configuration_persists_across_store_instances(tmp_path: Path) -> None:
-    path = tmp_path / "CmdoraAI" / "config.toml"
+    path = tmp_path / "NLCE" / "config.toml"
     ApplicationConfigStore(path).save(
         ApplicationConfig(
             model="gemini-test", default_timeout_seconds=45, default_autonomy_mode="git"

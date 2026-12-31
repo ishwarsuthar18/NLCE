@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from cmdora.context import SafeContext
-from cmdora.schemas import ActionPlan
+from nlce.context import SafeContext
+from nlce.schemas import ActionPlan
 
 
 class FakePlanner:

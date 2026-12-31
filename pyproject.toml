@@ -3,14 +3,14 @@ requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 
 [project]
-name = "cmdora"
+name = "nlce"
 version = "0.1.1"
 description = "A secure natural-language PowerShell and Git assistant powered by Gemini."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { file = "LICENSE" }
 authors = [
-  { name = "Cmdora contributors" },
+  { name = "NLCE contributors" },
 ]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -23,12 +23,17 @@ classifiers = [
   "Topic :: Software Development :: Build Tools",
 ]
 dependencies = [
+  "httpx>=0.28.1",
   "google-genai>=1.0.0",
   "pydantic>=2.0.0",
   "python-dotenv>=1.0.0",
   "rich>=13.0.0",
   "typer>=0.12.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/ishwarsuthar18/NLCE"
+Issues = "https://github.com/ishwarsuthar18/NLCE/issues"
 
 [project.optional-dependencies]
 dev = [
@@ -40,11 +45,10 @@ dev = [
 ]
 
 [project.scripts]
-Cmdora = "cmdora.cli.main:app"
-cmdora = "cmdora.cli.main:app"
+nlce = "nlce.cli.main:app"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/cmdora"]
+packages = ["src/nlce"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -3,7 +3,7 @@
 import pytest
 from pydantic import ValidationError
 
-from cmdora.schemas import ActionPlan, ActionStep
+from nlce.schemas import ActionPlan, ActionStep
 
 
 def _step(**overrides: object) -> dict[str, object]:

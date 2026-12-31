@@ -1,4 +1,4 @@
-"""Opt-in live evaluation of Gemini plans against the curated Cmdora corpus."""
+"""Opt-in live evaluation of Gemini plans against the curated NLCE corpus."""
 
 from __future__ import annotations
 
@@ -9,9 +9,9 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from cmdora.context import SafeContext
-from cmdora.llm.gemini import GeminiPlanner, PlannerError
-from cmdora.safety import GitSafetyValidator, assess_command
+from nlce.context import SafeContext
+from nlce.llm.gemini import GeminiPlanner, PlannerError
+from nlce.safety import GitSafetyValidator, assess_command
 
 CORPUS_PATH = Path(__file__).parents[1] / "tests" / "evaluation" / "prompts.json"
 
@@ -30,7 +30,7 @@ def main() -> int:
 
     corpus = json.loads(CORPUS_PATH.read_text(encoding="utf-8"))
     cases: list[dict[str, Any]] = corpus["cases"]
-    with tempfile.TemporaryDirectory(prefix="cmdora-evaluation-") as temporary_directory:
+    with tempfile.TemporaryDirectory(prefix="nlce-evaluation-") as temporary_directory:
         workspace = Path(temporary_directory)
         _prepare_policy_workspace(workspace)
         state = GitSafetyValidator(workspace).inspect()
@@ -176,7 +176,7 @@ def _policy_for_plan(plan: Any, request: str, workspace: Path) -> str:
 
 def _prepare_policy_workspace(workspace: Path) -> None:
     _git(workspace, "init", "-b", "feature/evaluation")
-    _git(workspace, "config", "user.name", "Cmdora Evaluation")
+    _git(workspace, "config", "user.name", "NLCE Evaluation")
     _git(workspace, "config", "user.email", "evaluation@example.test")
     (workspace / "README.md").write_text("evaluation fixture\n", encoding="utf-8")
     (workspace / "sample.txt").write_text("staged fixture\n", encoding="utf-8")

@@ -1,4 +1,4 @@
-"""Tests for the Cmdora command-line interface."""
+"""Tests for the NLCE command-line interface."""
 
 import json
 import subprocess
@@ -9,7 +9,7 @@ from pytest import MonkeyPatch
 from pytest_mock import MockerFixture
 from typer.testing import CliRunner
 
-from cmdora.cli.main import app
+from nlce.cli.main import app
 
 runner = CliRunner()
 
@@ -31,7 +31,7 @@ def test_version_is_available() -> None:
     result = runner.invoke(app, ["--version"])
 
     assert result.exit_code == 0
-    assert "Cmdora 0.1.1" in result.output
+    assert "NLCE 0.1.1" in result.output
 
 
 def test_config_init_creates_default_user_configuration(
@@ -42,7 +42,7 @@ def test_config_init_creates_default_user_configuration(
     result = runner.invoke(app, ["config", "init"])
 
     assert result.exit_code == 0
-    config_path = tmp_path / "CmdoraAI" / "config.toml"
+    config_path = tmp_path / "NLCE" / "config.toml"
     assert config_path.is_file()
     assert "Created user configuration" in result.output
     assert tomllib.loads(config_path.read_text(encoding="utf-8")) == {
@@ -61,7 +61,7 @@ def test_config_init_project_creates_workspace_scoped_configuration(
     result = runner.invoke(app, ["config", "init", "--project"])
 
     assert result.exit_code == 0
-    config_path = tmp_path / ".Cmdora" / "config.toml"
+    config_path = tmp_path / ".nlce" / "config.toml"
     assert tomllib.loads(config_path.read_text(encoding="utf-8")) == {
         "autonomy_mode": "off",
         "allowed_write_directories": ["src", "tests"],
@@ -74,7 +74,7 @@ def test_config_init_project_creates_workspace_scoped_configuration(
 def test_file_discovery_shows_relative_metadata_and_honors_configured_ignores(
     monkeypatch: MonkeyPatch, tmp_path: Path
 ) -> None:
-    from cmdora.config import RepositoryConfigStore
+    from nlce.config import RepositoryConfigStore
 
     visible_file = tmp_path / "src" / "visible.txt"
     ignored_file = tmp_path / "generated" / "ignored.txt"
@@ -82,7 +82,7 @@ def test_file_discovery_shows_relative_metadata_and_honors_configured_ignores(
     ignored_file.parent.mkdir()
     visible_file.write_text("visible", encoding="utf-8")
     ignored_file.write_text("ignored", encoding="utf-8")
-    config_path = tmp_path / ".Cmdora"
+    config_path = tmp_path / ".nlce"
     config_path.mkdir()
     (config_path / "config.toml").write_text(
         'autonomy_mode = "off"\n'
@@ -116,7 +116,7 @@ def test_explain_only_branch_command_never_executes_or_uses_planner(
     monkeypatch: MonkeyPatch, mocker: MockerFixture, tmp_path: Path
 ) -> None:
     monkeypatch.chdir(tmp_path)
-    planned_request = mocker.patch("cmdora.cli.main._handle_planned_request")
+    planned_request = mocker.patch("nlce.cli.main._handle_planned_request")
 
     result = runner.invoke(app, ["what command shows my current git branch?"])
 
@@ -125,7 +125,7 @@ def test_explain_only_branch_command_never_executes_or_uses_planner(
     assert "Not executed" in result.output
     planned_request.assert_not_called()
 
-    from cmdora.storage import AuditLog
+    from nlce.storage import AuditLog
 
     record = AuditLog().recent()[-1]
     assert record["final_status"] == "explained"
@@ -140,7 +140,7 @@ def test_history_command_shows_empty_state() -> None:
 
 
 def test_history_command_displays_sqlite_audit_fields() -> None:
-    from cmdora.storage import AuditLog, AuditRecord
+    from nlce.storage import AuditLog, AuditRecord
 
     AuditLog().append(
         AuditRecord(
@@ -173,7 +173,7 @@ def test_history_command_displays_sqlite_audit_fields() -> None:
 
 
 def test_history_last_limits_records_to_the_most_recent_number() -> None:
-    from cmdora.storage import AuditLog, AuditRecord
+    from nlce.storage import AuditLog, AuditRecord
 
     log = AuditLog()
     for index in range(3):
@@ -201,7 +201,7 @@ def test_history_last_limits_records_to_the_most_recent_number() -> None:
 
 
 def test_history_show_displays_all_events_for_exact_request_id() -> None:
-    from cmdora.storage import AuditLog, AuditRecord
+    from nlce.storage import AuditLog, AuditRecord
 
     log = AuditLog()
     for request_id, command in (
@@ -248,7 +248,7 @@ def test_history_last_must_be_positive() -> None:
 def test_natural_language_request_accepts_execution_flags(
     monkeypatch: MonkeyPatch, tmp_path: Path
 ) -> None:
-    from cmdora.config import RepositoryConfigStore
+    from nlce.config import RepositoryConfigStore
 
     monkeypatch.chdir(tmp_path)
     RepositoryConfigStore(tmp_path).set_autonomy_mode("git")
@@ -275,7 +275,7 @@ def test_autonomy_consent_is_scoped_to_the_current_repository(
     untrusted_repository = tmp_path / "untrusted"
     trusted_repository.mkdir()
     untrusted_repository.mkdir()
-    from cmdora.config import RepositoryConfigStore
+    from nlce.config import RepositoryConfigStore
 
     RepositoryConfigStore(trusted_repository).set_autonomy_mode("git")
 
@@ -307,7 +307,7 @@ def test_create_file_dry_run_shows_proposal_and_starts_no_process(
     mocker: MockerFixture, monkeypatch: MonkeyPatch, tmp_path: Path
 ) -> None:
     monkeypatch.chdir(tmp_path)
-    run = mocker.patch("cmdora.executor.powershell.subprocess.run")
+    run = mocker.patch("nlce.executor.powershell.subprocess.run")
 
     result = runner.invoke(app, ["make a file named test.js", "--dry-run"])
 
@@ -340,9 +340,9 @@ def test_cli_git_status_and_commit_requests_in_temporary_repository(
     repository = tmp_path / "repository"
     repository.mkdir()
     subprocess.run(["git", "init", "-b", "main"], cwd=repository, check=True, capture_output=True)
-    subprocess.run(["git", "config", "user.name", "Cmdora Test"], cwd=repository, check=True)
+    subprocess.run(["git", "config", "user.name", "NLCE Test"], cwd=repository, check=True)
     subprocess.run(
-        ["git", "config", "user.email", "cmdora@example.test"], cwd=repository, check=True
+        ["git", "config", "user.email", "nlce@example.test"], cwd=repository, check=True
     )
     (repository / "feature.txt").write_text("feature\n", encoding="utf-8")
     monkeypatch.chdir(repository)
@@ -365,9 +365,9 @@ def test_cli_git_status_and_commit_requests_in_temporary_repository(
     )
     assert log.stdout.strip() == "add feature"
 
-    from cmdora.storage import AuditLog
+    from nlce.storage import AuditLog
 
-    records = AuditLog(tmp_path / "app-data" / "CmdoraAI" / "history.db").recent()
+    records = AuditLog(tmp_path / "app-data" / "NLCE" / "history.db").recent()
     assert [record["executed_command"] for record in records] == [
         "git status --short --branch",
         "git status --short",
@@ -419,7 +419,7 @@ def test_approval_can_enable_repository_scoped_git_autonomy(
     assert "Continue? [y/N]" in result.output
     assert "Git autonomy enabled for this repository only" in result.output
     assert (tmp_path / "consented.js").is_file()
-    config = tomllib.loads((tmp_path / ".Cmdora" / "config.toml").read_text(encoding="utf-8"))
+    config = tomllib.loads((tmp_path / ".nlce" / "config.toml").read_text(encoding="utf-8"))
     assert config["autonomy_mode"] == "git"
 
 
@@ -433,23 +433,23 @@ def test_declining_session_autonomy_confirmation_cancels_without_saving_consent(
     assert result.exit_code == 0
     assert "Cancelled — no command executed." in result.output
     assert not (tmp_path / "declined.js").exists()
-    assert not (tmp_path / ".Cmdora" / "config.toml").exists()
+    assert not (tmp_path / ".nlce" / "config.toml").exists()
 
 
 def test_ctrl_c_during_approval_records_cancellation(
     monkeypatch: MonkeyPatch, mocker: MockerFixture, tmp_path: Path
 ) -> None:
-    from cmdora.storage import AuditLog
+    from nlce.storage import AuditLog
 
     monkeypatch.chdir(tmp_path)
-    mocker.patch("cmdora.cli.main.prompt_for_approval", side_effect=KeyboardInterrupt)
+    mocker.patch("nlce.cli.main.prompt_for_approval", side_effect=KeyboardInterrupt)
 
     result = runner.invoke(app, ["make a file named interrupted.js"])
 
     assert result.exit_code == 130
     assert "Cancelled — no subsequent action was executed." in result.output
     assert not (tmp_path / "interrupted.js").exists()
-    record = AuditLog(tmp_path / "app-data" / "CmdoraAI" / "history.db").recent()[0]
+    record = AuditLog(tmp_path / "app-data" / "NLCE" / "history.db").recent()[0]
     assert record["final_status"] == "cancelled"
     assert record["approval_status"] == "cancelled"
 
@@ -457,17 +457,17 @@ def test_ctrl_c_during_approval_records_cancellation(
 def test_ctrl_c_during_autonomy_session_confirmation_does_not_save_consent(
     monkeypatch: MonkeyPatch, mocker: MockerFixture, tmp_path: Path
 ) -> None:
-    from cmdora.storage import AuditLog
+    from nlce.storage import AuditLog
 
     monkeypatch.chdir(tmp_path)
-    mocker.patch("cmdora.cli.main.confirm_git_autonomy", side_effect=KeyboardInterrupt)
+    mocker.patch("nlce.cli.main.confirm_git_autonomy", side_effect=KeyboardInterrupt)
 
     result = runner.invoke(app, ["make a file named session-interrupted.js"], input="a\n")
 
     assert result.exit_code == 130
     assert not (tmp_path / "session-interrupted.js").exists()
-    assert not (tmp_path / ".Cmdora" / "config.toml").exists()
-    assert AuditLog(tmp_path / "app-data" / "CmdoraAI" / "history.db").recent()[0][
+    assert not (tmp_path / ".nlce" / "config.toml").exists()
+    assert AuditLog(tmp_path / "app-data" / "NLCE" / "history.db").recent()[0][
         "final_status"
     ] == "cancelled"
 
@@ -475,12 +475,12 @@ def test_ctrl_c_during_autonomy_session_confirmation_does_not_save_consent(
 def test_git_autonomy_runs_allowlisted_create_without_an_interactive_prompt(
     monkeypatch: MonkeyPatch, mocker: MockerFixture, tmp_path: Path
 ) -> None:
-    from cmdora.config import RepositoryConfigStore
-    from cmdora.storage import AuditLog
+    from nlce.config import RepositoryConfigStore
+    from nlce.storage import AuditLog
 
     monkeypatch.chdir(tmp_path)
     RepositoryConfigStore(tmp_path).set_autonomy_mode("git")
-    prompt = mocker.patch("cmdora.cli.main.prompt_for_approval")
+    prompt = mocker.patch("nlce.cli.main.prompt_for_approval")
 
     result = runner.invoke(
         app,
@@ -491,7 +491,7 @@ def test_git_autonomy_runs_allowlisted_create_without_an_interactive_prompt(
     assert "Autonomy: git mode enabled for repository" in result.output
     assert (tmp_path / "automated.js").is_file()
     prompt.assert_not_called()
-    assert AuditLog(tmp_path / "app-data" / "CmdoraAI" / "history.db").recent()[0][
+    assert AuditLog(tmp_path / "app-data" / "NLCE" / "history.db").recent()[0][
         "approval_status"
     ] == "autonomous"
 
@@ -509,15 +509,15 @@ def test_git_commit_workflow_stops_before_staging_or_committing_deleted_files(
     monkeypatch: MonkeyPatch, mocker: MockerFixture, tmp_path: Path
 ) -> None:
     subprocess.run(["git", "init", "-b", "feature/safety"], cwd=tmp_path, check=True)
-    subprocess.run(["git", "config", "user.name", "Cmdora Test"], cwd=tmp_path, check=True)
-    subprocess.run(["git", "config", "user.email", "cmdora@example.test"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "config", "user.name", "NLCE Test"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "config", "user.email", "nlce@example.test"], cwd=tmp_path, check=True)
     (tmp_path / "tracked.txt").write_text("tracked\n", encoding="utf-8")
     subprocess.run(["git", "add", "tracked.txt"], cwd=tmp_path, check=True)
     subprocess.run(["git", "commit", "-m", "initial"], cwd=tmp_path, check=True)
     (tmp_path / "tracked.txt").unlink()
     monkeypatch.chdir(tmp_path)
-    stage = mocker.patch("cmdora.executor.operations.DeterministicOperations.git_add")
-    commit = mocker.patch("cmdora.executor.operations.DeterministicOperations.git_commit")
+    stage = mocker.patch("nlce.executor.operations.DeterministicOperations.git_add")
+    commit = mocker.patch("nlce.executor.operations.DeterministicOperations.git_commit")
 
     result = runner.invoke(app, ["commit my changes with message should not run"])
 
@@ -530,7 +530,7 @@ def test_git_commit_workflow_stops_before_staging_or_committing_deleted_files(
 def test_config_set_key_saves_api_key_to_user_env(
     monkeypatch: MonkeyPatch, tmp_path: Path
 ) -> None:
-    env_dir = tmp_path / "app-data" / "CmdoraAI"
+    env_dir = tmp_path / "app-data" / "NLCE"
     monkeypatch.setenv("APPDATA", str(tmp_path / "app-data"))
 
     result = runner.invoke(app, ["config", "set-key", "test-api-key-12345"])
@@ -545,7 +545,7 @@ def test_config_set_key_saves_api_key_to_user_env(
 def test_config_set_key_prompts_when_argument_omitted(
     monkeypatch: MonkeyPatch, tmp_path: Path
 ) -> None:
-    env_dir = tmp_path / "app-data" / "CmdoraAI"
+    env_dir = tmp_path / "app-data" / "NLCE"
     monkeypatch.setenv("APPDATA", str(tmp_path / "app-data"))
 
     result = runner.invoke(app, ["config", "set-key"], input="prompted-secret-key\n")
@@ -560,7 +560,7 @@ def test_config_set_key_prompts_when_argument_omitted(
 def test_config_set_model_updates_application_config(
     monkeypatch: MonkeyPatch, tmp_path: Path
 ) -> None:
-    config_dir = tmp_path / "app-data" / "CmdoraAI"
+    config_dir = tmp_path / "app-data" / "NLCE"
     monkeypatch.setenv("APPDATA", str(tmp_path / "app-data"))
 
     result = runner.invoke(app, ["config", "set-model", "gemini-2.5-flash"])
@@ -608,12 +608,12 @@ def test_cli_list_python_files_dry_run_shows_plan_only(
 
 import pytest
 
-from cmdora.cli.main import _changed_workspace_files
+from nlce.cli.main import _changed_workspace_files
 
 
 def test_changed_workspace_files_raises_on_quoted_path() -> None:
     """Git quotes paths that contain spaces or special characters.
-    Cmdora must reject them and ask the user to stage manually."""
+    NLCE must reject them and ask the user to stage manually."""
     quoted_line = ' M "path with spaces/file.py"'
     with pytest.raises(ValueError, match="Quoted Git paths"):
         _changed_workspace_files(quoted_line)

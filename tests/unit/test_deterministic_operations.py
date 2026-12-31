@@ -7,13 +7,13 @@ from pathlib import Path
 
 import pytest
 
-from cmdora.executor import DeterministicOperations
+from nlce.executor import DeterministicOperations
 
 
 def _initialize_repository(path: Path) -> None:
     subprocess.run(["git", "init", "-b", "main"], cwd=path, check=True, capture_output=True)
-    subprocess.run(["git", "config", "user.name", "Cmdora Test"], cwd=path, check=True)
-    subprocess.run(["git", "config", "user.email", "cmdora@example.test"], cwd=path, check=True)
+    subprocess.run(["git", "config", "user.name", "NLCE Test"], cwd=path, check=True)
+    subprocess.run(["git", "config", "user.email", "nlce@example.test"], cwd=path, check=True)
     subprocess.run(["git", "config", "commit.gpgsign", "false"], cwd=path, check=True)
 
 
@@ -31,7 +31,7 @@ def test_create_file_creates_parent_directories_without_overwriting(tmp_path: Pa
 
 
 def test_repository_config_restricts_file_creation_to_allowed_directories(tmp_path: Path) -> None:
-    config_directory = tmp_path / ".Cmdora"
+    config_directory = tmp_path / ".nlce"
     config_directory.mkdir()
     (config_directory / "config.toml").write_text(
         'autonomy_mode = "git"\n'

@@ -6,5 +6,5 @@ import pytest
 
 
 @pytest.fixture(autouse=True)
-def isolate_cmdora_user_data(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def isolate_nlce_user_data(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setenv("APPDATA", str(tmp_path / "app-data"))

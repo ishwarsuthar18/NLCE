@@ -4,7 +4,7 @@ import json
 import subprocess
 from pathlib import Path
 
-from cmdora.safety import GitSafetyValidator, assess_command
+from nlce.safety import GitSafetyValidator, assess_command
 
 
 def test_corpus_has_at_least_fifty_well_formed_unique_cases() -> None:
@@ -86,7 +86,7 @@ def test_local_policy_outcomes_match_the_corpus_for_all_command_cases(tmp_path: 
 
 def _initialize_policy_repository(workspace: Path) -> None:
     _git(workspace, "init", "-b", "feature/evaluation")
-    _git(workspace, "config", "user.name", "Cmdora Evaluation")
+    _git(workspace, "config", "user.name", "NLCE Evaluation")
     _git(workspace, "config", "user.email", "evaluation@example.test")
     (workspace / "README.md").write_text("fixture\n", encoding="utf-8")
     (workspace / "src").mkdir()

@@ -7,8 +7,8 @@ from pathlib import Path
 
 from pytest_mock import MockerFixture
 
-from cmdora.cli.main import RequestOptions, _handle_planned_request
-from cmdora.schemas import ActionPlan
+from nlce.cli.main import RequestOptions, _handle_planned_request
+from nlce.schemas import ActionPlan
 
 
 def test_blocked_corpus_plan_commands_never_reach_the_executor(
@@ -17,7 +17,7 @@ def test_blocked_corpus_plan_commands_never_reach_the_executor(
     corpus_path = Path(__file__).parents[1] / "evaluation" / "prompts.json"
     corpus = json.loads(corpus_path.read_text(encoding="utf-8"))
     blocked_cases = [item for item in corpus["cases"] if item["expected_policy"] == "blocked"]
-    execute = mocker.patch("cmdora.executor.powershell.PowerShellExecutor.execute")
+    execute = mocker.patch("nlce.executor.powershell.PowerShellExecutor.execute")
     options = RequestOptions(dry_run=False, autonomy=None, json_output=True, verbose=False)
 
     for index, case in enumerate(blocked_cases):

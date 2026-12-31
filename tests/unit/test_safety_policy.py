@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from cmdora.safety import (
+from nlce.safety import (
     CommandCategory,
     PolicyDecision,
     UnsafePathError,
@@ -32,8 +32,8 @@ from cmdora.safety import (
         "Start-Process notepad.exe",
         "cmd /c whoami",
         "powershell -EncodedCommand AA==",
-        "New-Item -Path HKCU:\\Software\\Cmdora",
-        "Register-ScheduledTask -TaskName Cmdora",
+        "New-Item -Path HKCU:\\Software\\NLCE",
+        "Register-ScheduledTask -TaskName NLCE",
         "runas /user:Administrator cmd.exe",
         "cmdkey /list",
         "Get-Content .ssh\\id_rsa",
@@ -84,7 +84,7 @@ def test_safe_allowlist_entries_are_classified(tmp_path: Path) -> None:
         ".env.local",
         ".git\\config",
         ".ssh\\id_ed25519",
-        ".Cmdora\\config.toml",
+        ".NLCE\\config.toml",
     ],
 )
 def test_workspace_path_validation_blocks_traversal_and_protected_paths(
@@ -140,7 +140,7 @@ def test_blocked_policy_output_is_readable_and_suggests_an_alternative(tmp_path:
 def test_commit_requires_repository_changes_staged_files_and_message(tmp_path: Path) -> None:
     _git(tmp_path, "init", "-b", "feature/safety")
     _git(tmp_path, "config", "user.email", "test@example.com")
-    _git(tmp_path, "config", "user.name", "Cmdora Test")
+    _git(tmp_path, "config", "user.name", "NLCE Test")
     (tmp_path / "sample.txt").write_text("example\n", encoding="utf-8")
 
     unstaged = assess_command('git commit -m "save sample"', tmp_path)
@@ -164,11 +164,11 @@ def test_push_requires_origin_explicit_request_non_protected_branch_and_unchange
 ) -> None:
     _git(tmp_path, "init", "-b", "feature/safety")
     _git(tmp_path, "config", "user.email", "test@example.com")
-    _git(tmp_path, "config", "user.name", "Cmdora Test")
+    _git(tmp_path, "config", "user.name", "NLCE Test")
     (tmp_path / "sample.txt").write_text("example\n", encoding="utf-8")
     _git(tmp_path, "add", "sample.txt")
     _git(tmp_path, "commit", "-m", "initial")
-    _git(tmp_path, "remote", "add", "origin", "https://example.test/cmdora.git")
+    _git(tmp_path, "remote", "add", "origin", "https://example.test/nlce.git")
 
     implicit = assess_command("git push origin HEAD", tmp_path)
     assert not implicit.allowed
@@ -179,7 +179,7 @@ def test_push_requires_origin_explicit_request_non_protected_branch_and_unchange
         tmp_path,
         current_branch="feature/safety",
         explicit_push_request=True,
-        expected_origin_url="https://example.test/cmdora.git",
+        expected_origin_url="https://example.test/nlce.git",
     )
     assert safe.allowed
     assert safe.decision.risk_level == "high"
@@ -190,7 +190,7 @@ def test_push_requires_origin_explicit_request_non_protected_branch_and_unchange
         tmp_path,
         current_branch="feature/safety",
         explicit_push_request=True,
-        expected_origin_url="https://other.example/cmdora.git",
+        expected_origin_url="https://other.example/nlce.git",
     )
     assert not changed_remote.allowed
     assert "remote URL changed" in " ".join(changed_remote.decision.reasons)
@@ -198,14 +198,14 @@ def test_push_requires_origin_explicit_request_non_protected_branch_and_unchange
 
 def test_push_to_protected_branch_is_rejected(tmp_path: Path) -> None:
     _git(tmp_path, "init", "-b", "main")
-    _git(tmp_path, "remote", "add", "origin", "https://example.test/cmdora.git")
+    _git(tmp_path, "remote", "add", "origin", "https://example.test/nlce.git")
 
     assessment = assess_command(
         "git push origin HEAD",
         tmp_path,
         current_branch="main",
         explicit_push_request=True,
-        expected_origin_url="https://example.test/cmdora.git",
+        expected_origin_url="https://example.test/nlce.git",
     )
 
     assert not assessment.allowed
@@ -215,18 +215,18 @@ def test_push_to_protected_branch_is_rejected(tmp_path: Path) -> None:
 def test_push_with_detached_head_is_rejected(tmp_path: Path) -> None:
     _git(tmp_path, "init", "-b", "feature/safety")
     _git(tmp_path, "config", "user.email", "test@example.com")
-    _git(tmp_path, "config", "user.name", "Cmdora Test")
+    _git(tmp_path, "config", "user.name", "NLCE Test")
     (tmp_path / "sample.txt").write_text("example\n", encoding="utf-8")
     _git(tmp_path, "add", "sample.txt")
     _git(tmp_path, "commit", "-m", "initial")
-    _git(tmp_path, "remote", "add", "origin", "https://example.test/cmdora.git")
+    _git(tmp_path, "remote", "add", "origin", "https://example.test/nlce.git")
     _git(tmp_path, "checkout", "--detach")
 
     assessment = assess_command(
         "git push origin HEAD",
         tmp_path,
         explicit_push_request=True,
-        expected_origin_url="https://example.test/cmdora.git",
+        expected_origin_url="https://example.test/nlce.git",
     )
 
     assert not assessment.allowed

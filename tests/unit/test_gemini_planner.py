@@ -10,10 +10,10 @@ import pytest
 from fakes import FakeGeminiClient, FakePlanner
 from google.genai.errors import APIError
 
-from cmdora.cli.main import RequestOptions, _handle_planned_request, _planner_dotenv_path
-from cmdora.context import SafeContext
-from cmdora.llm import PlannerProvider
-from cmdora.llm.gemini import (
+from nlce.cli.main import RequestOptions, _handle_planned_request, _planner_dotenv_path
+from nlce.context import SafeContext
+from nlce.llm import PlannerProvider
+from nlce.llm.gemini import (
     SYSTEM_PROMPT,
     GeminiPlanner,
     InvalidPlanResponseError,
@@ -21,7 +21,7 @@ from cmdora.llm.gemini import (
     PlannerError,
     _gemini_response_schema,
 )
-from cmdora.schemas import ActionPlan
+from nlce.schemas import ActionPlan
 
 
 class FakeResponse:
@@ -32,10 +32,10 @@ class FakeResponse:
 
 def make_context() -> SafeContext:
     return SafeContext(
-        workspace_basename="Cmdora",
+        workspace_basename="NLCE",
         is_git_repository=True,
         git_branch="feature/planning",
-        git_status=" M src/cmdora/llm/gemini.py",
+        git_status=" M src/nlce/llm/gemini.py",
         supported_actions=["create_file", "git_status", "shell_command", "clarification"],
         autonomy_mode="off",
     )

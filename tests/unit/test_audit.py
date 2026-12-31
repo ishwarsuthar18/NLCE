@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from cmdora.storage import AuditLog, AuditRecord, redact_sensitive_text
+from nlce.storage import AuditLog, AuditRecord, redact_sensitive_text
 
 
 def test_audit_record_redacts_secrets_from_command_and_output() -> None:
@@ -55,7 +55,7 @@ def test_audit_history_never_returns_unredacted_secret_values(tmp_path: Path) ->
 def test_audit_log_persists_all_required_fields_in_sqlite_and_returns_recent_records(
     tmp_path: Path,
 ) -> None:
-    path = tmp_path / "CmdoraAI" / "history.db"
+    path = tmp_path / "NLCE" / "history.db"
     log = AuditLog(path)
     record = AuditRecord(
         policy_decision="allowed",

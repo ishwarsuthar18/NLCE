@@ -1,46 +1,44 @@
-# Cmdora
+# NLCE — Natural Language Command Executor
 
-Built this because I kept forgetting exact PowerShell and Git flags, wasting time on syntax I already knew conceptually. Cmdora lets you just say what you mean - it figures out the command, runs it, and shows you the result.
+NLCE turns plain English into PowerShell and Git commands. Preview a command with `--dry-run` or review it before it runs.
 
-![Cmdora previews the PowerShell command to create src/search.py, asks for approval, then lists the new file alongside the other Python files.](docs/cmdora-demo.gif)
+![NLCE terminal demo](docs/nlce-demo.gif)
 
-That's the whole idea. No mode-switching, no config files to learn, no prompt engineering. Just describe the task.
-
-**→ [cmdora-ai.vercel.app](https://cmdora-ai.vercel.app)** - see a walkthrough, and install guide if you want to check it out before installing.
-
----
+[Watch the demo](https://github.com/ishwarsuthar18/NLCE/blob/main/docs/nlce-demo.mp4) · [Report an issue](https://github.com/ishwarsuthar18/NLCE/issues)
 
 ## Install
 
+With Python 3.12 or later and Git installed, run this in PowerShell.
+
 ```powershell
-pip install cmdora
+pip install git+https://github.com/ishwarsuthar18/NLCE.git
 ```
 
 Then add your Gemini API key (free tier is enough):
 
 ```powershell
-cmdora config set-key
+nlce config set-key
 ```
 
-It'll prompt you to paste the key. Saves it once to `%APPDATA%\CmdoraAI\.env` and that's it -works from any folder from that point on. You can get a free key at [aistudio.google.com](https://aistudio.google.com/app/apikey) if you don't have one yet.
+NLCE prompts for your key and stores it in `%APPDATA%\NLCE\.env`. You can get a free key at [aistudio.google.com](https://aistudio.google.com/app/apikey) if you don't have one yet.
 
 ---
 
 ## What it actually does
 
-When you type a request, Cmdora first checks if it matches a built-in deterministic workflow (things like `git status`, listing files, creating a file). If it does, it runs that directly - no API call needed.
+When you type a request, NLCE first checks if it matches a built-in deterministic workflow (things like `git status`, listing files, creating a file). If it does, it runs that directly - no API call needed.
 
 If it doesn't match a built-in, it asks Gemini to produce a structured execution plan. That plan gets validated against a strict schema, checked against a local policy layer, and then either runs with your approval or silently if you've enabled autonomy mode.
 
 Nothing fancy goes to Gemini. It only sees your request text, the repo name, current git state, and a list of supported action types. It never sees your file contents, `.env` values, tokens, or actual diffs. Keeping that context narrow is intentional.
 
-Every run gets logged locally to `%APPDATA%\CmdoraAI\history.db` with secrets stripped out.
+Every run gets logged locally to `%APPDATA%\NLCE\history.db` with secrets stripped out.
 
-## Architechture
+## Architecture
 
 <div align="center">
-  <img src="./docs/cmdora-architecture.svg"
-       alt="Cmdora Architecture"
+  <img src="./docs/nlce-architecture.svg"
+       alt="NLCE Architecture"
        width="100%" />
 </div>
 
@@ -52,25 +50,25 @@ Every run gets logged locally to `%APPDATA%\CmdoraAI\history.db` with secrets st
 
 ```powershell
 # find stuff
-cmdora "list all python files"
-cmdora "list all files modified today"
+nlce "list all python files"
+nlce "list all files modified today"
 
 # git, without remembering the flags
-cmdora "git status"
-cmdora "push my current branch"
-cmdora "commit my changes with message fix navbar bug"
+nlce "git status"
+nlce "push my current branch"
+nlce "commit my changes with message fix navbar bug"
 
 # ask questions
-cmdora "what does git rebase do?"
+nlce "what does git rebase do?"
 
 # create files
-cmdora "create src/components/Button.js"
+nlce "create src/components/Button.js"
 
 # see the plan before committing to it
-cmdora "commit my changes" --dry-run
+nlce "commit my changes" --dry-run
 
 # review what ran
-cmdora history --last 10
+nlce history --last 10
 ```
 
 `--dry-run` is worth using the first few times. It prints exactly what would execute without actually running anything.
@@ -79,17 +77,17 @@ cmdora history --last 10
 
 ## On safety
 
-The thing that made this tricky to build was keeping the LLM useful without letting it become a general-purpose shell that can do anything it wants. Cmdora handles this with a few hard rules:
+The thing that made this tricky to build was keeping the LLM useful without letting it become a general-purpose shell that can do anything it wants. NLCE handles this with a few hard rules:
 
 - Everything goes through an allowlist. Arbitrary commands don't run.
 - Deletion, force-push, encoded PowerShell, `.env` access, remote downloads, and package installs are blocked at the policy layer - not negotiable, not configurable.
 - Gemini never sees sensitive context. It gets the minimum needed to make a plan.
 - Every action is logged locally with secrets redacted.
 
-If you want Cmdora to skip the approval prompt for safe operations, you can turn on autonomy mode per-repo:
+If you want NLCE to skip the approval prompt for safe operations, you can turn on autonomy mode per-repo:
 
 ```powershell
-cmdora "create src/utils/date.py" --autonomy git
+nlce "create src/utils/date.py" --autonomy git
 ```
 
 Even then, anything destructive or involving protected branches stays blocked.

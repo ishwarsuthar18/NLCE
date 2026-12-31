@@ -6,14 +6,14 @@ from pathlib import Path
 import pytest
 from pytest_mock import MockerFixture
 
-from cmdora.executor.powershell import PowerShellExecutor
+from nlce.executor.powershell import PowerShellExecutor
 
 
 def test_executes_without_profile_from_the_selected_workspace(
     mocker: MockerFixture, tmp_path: Path
 ) -> None:
     run = mocker.patch(
-        "cmdora.executor.powershell.subprocess.run",
+        "nlce.executor.powershell.subprocess.run",
         return_value=subprocess.CompletedProcess(
             args=[], returncode=0, stdout="completed", stderr=""
         ),
@@ -36,7 +36,7 @@ def test_executes_without_profile_from_the_selected_workspace(
 
 def test_captures_non_zero_exit_results(mocker: MockerFixture, tmp_path: Path) -> None:
     mocker.patch(
-        "cmdora.executor.powershell.subprocess.run",
+        "nlce.executor.powershell.subprocess.run",
         return_value=subprocess.CompletedProcess(args=[], returncode=1, stdout="", stderr="failed"),
     )
 
@@ -51,7 +51,7 @@ def test_captures_non_zero_exit_results(mocker: MockerFixture, tmp_path: Path) -
 
 def test_limits_stdout_and_stderr_before_returning(mocker: MockerFixture, tmp_path: Path) -> None:
     mocker.patch(
-        "cmdora.executor.powershell.subprocess.run",
+        "nlce.executor.powershell.subprocess.run",
         return_value=subprocess.CompletedProcess(
             args=[], returncode=0, stdout="abcdefghij", stderr="klmnopqrst"
         ),
@@ -69,7 +69,7 @@ def test_returns_timeout_result_with_captured_partial_output(
     mocker: MockerFixture, tmp_path: Path
 ) -> None:
     mocker.patch(
-        "cmdora.executor.powershell.subprocess.run",
+        "nlce.executor.powershell.subprocess.run",
         side_effect=subprocess.TimeoutExpired(
             cmd="powershell.exe", timeout=30, output=b"partial output", stderr=b"partial error"
         ),
@@ -85,7 +85,7 @@ def test_returns_timeout_result_with_captured_partial_output(
 
 
 def test_returns_cancelled_result_on_ctrl_c(mocker: MockerFixture, tmp_path: Path) -> None:
-    mocker.patch("cmdora.executor.powershell.subprocess.run", side_effect=KeyboardInterrupt)
+    mocker.patch("nlce.executor.powershell.subprocess.run", side_effect=KeyboardInterrupt)
 
     result = PowerShellExecutor(tmp_path).execute("Start-Sleep -Seconds 60")
 

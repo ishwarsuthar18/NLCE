@@ -10,8 +10,8 @@ from pathlib import Path
 
 import pytest
 
-from cmdora.executor import DeterministicOperations
-from cmdora.executor.powershell import PowerShellExecutor
+from nlce.executor import DeterministicOperations
+from nlce.executor.powershell import PowerShellExecutor
 
 
 def _git(path: Path, *arguments: str) -> str:
@@ -24,8 +24,8 @@ def _git(path: Path, *arguments: str) -> str:
 def _initialize_repo(path: Path, *, branch: str = "feature/integration") -> None:
     path.mkdir(parents=True, exist_ok=True)
     _git(path, "init", "-b", branch)
-    _git(path, "config", "user.name", "Cmdora Integration Test")
-    _git(path, "config", "user.email", "cmdora@example.test")
+    _git(path, "config", "user.name", "NLCE Integration Test")
+    _git(path, "config", "user.email", "nlce@example.test")
     _git(path, "config", "commit.gpgsign", "false")
 
 
