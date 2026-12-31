@@ -724,7 +724,7 @@ wheels = [
 ]
 
 [[package]]
-name = "nlce"
+name = "nlce-cli"
 version = "0.1.1"
 source = { editable = "." }
 dependencies = [

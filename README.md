@@ -2,7 +2,7 @@
 
 NLCE turns plain English into PowerShell and Git commands. Preview a command with `--dry-run` or review it before it runs.
 
-![NLCE terminal demo](docs/nlce-demo.gif)
+![NLCE terminal demo](https://raw.githubusercontent.com/ishwarsuthar18/NLCE/main/docs/nlce-demo.gif)
 
 [Watch the demo](https://github.com/ishwarsuthar18/NLCE/blob/main/docs/nlce-demo.mp4) · [Report an issue](https://github.com/ishwarsuthar18/NLCE/issues)
 
@@ -11,7 +11,7 @@ NLCE turns plain English into PowerShell and Git commands. Preview a command wit
 With Python 3.12 or later and Git installed, run this in PowerShell.
 
 ```powershell
-pip install git+https://github.com/ishwarsuthar18/NLCE.git
+pip install nlce-cli
 ```
 
 Then add your Gemini API key (free tier is enough):
@@ -37,7 +37,7 @@ Every run gets logged locally to `%APPDATA%\NLCE\history.db` with secrets stripp
 ## Architecture
 
 <div align="center">
-  <img src="./docs/nlce-architecture.svg"
+  <img src="https://raw.githubusercontent.com/ishwarsuthar18/NLCE/main/docs/nlce-architecture.svg"
        alt="NLCE Architecture"
        width="100%" />
 </div>

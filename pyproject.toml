@@ -3,7 +3,7 @@ requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 
 [project]
-name = "nlce"
+name = "nlce-cli"
 version = "0.1.1"
 description = "A secure natural-language PowerShell and Git assistant powered by Gemini."
 readme = "README.md"

@@ -159,6 +159,8 @@
     }
 
     .hero-eyebrow {
+      text-decoration: none;
+      text-transform: none;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -166,9 +168,8 @@
       font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--primary);
       background: rgba(255, 255, 255, 0.7);
+      color: var(--primary);
       border: 1px solid var(--card-border);
       padding: 6px 16px;
       border-radius: 999px;
@@ -512,6 +513,9 @@
       color: var(--text);
     }
 
+    .step-box { display: flex; flex-direction: column; }
+    .step-detail a { color: var(--primary); }
+    .step-codebox { margin-top: auto; gap: 6px; }
     .step-detail {
       font-size: 0.9rem;
       color: var(--text-muted);
@@ -736,12 +740,12 @@
             </svg>
             GitHub
           </a>
-          <a href="https://github.com/ishwarsuthar18/NLCE#install" target="_blank" rel="noopener" class="header-link">
+          <a href="https://pypi.org/project/nlce-cli/" target="_blank" rel="noopener" class="header-link">
             <svg class="svg-icon" style="width: 17px; height: 17px;" viewBox="0 0 24 24">
               <path
                 d="M12 0L1.75 6.01v11.98L12 24l10.25-6.01V6.01L12 0zm0 2.27l8.28 4.86-3.56 2.08L8.44 4.35 12 2.27zm-1.02 5.37l8.28 4.85-3.25 1.9-8.28-4.85 3.25-1.9zm-8.21.57l3.64 2.13v8.52l-3.64-2.13V8.21zm9.23 13.52L3.72 16.87l3.56-2.08 8.28 4.85-3.56 2.09zm1-5.37L4.72 11.5l3.25-1.9 8.28 4.85-3.25 1.9zm7.21-1.57l-3.64 2.13V9.98l3.64-2.13v8.52z" />
             </svg>
-            Install
+            PyPI
           </a>
         </div>
       </div>
@@ -750,17 +754,17 @@
 
   <main class="container">
     <section class="hero">
+      <a class="hero-eyebrow" href="https://pypi.org/project/nlce-cli/" target="_blank" rel="noopener"><span></span>PyPI · nlce-cli 0.1.1</a>
       <h1>Tell your terminal what you want. <span> </span><span class="text-primary">Not how.</span></h1>
       <p class="hero-desc">
-        Describe what you want to achieve in plain English. NLCE verifies the safety boundaries, plans the exact
-        commands, and executes them with full workspace containment.
+        NLCE turns plain English into PowerShell and Git commands. Preview the plan before you run it.
       </p>
 
       <!-- Clean Action Area -->
       <div class="hero-actions">
         <div class="install-bar">
           <span class="prompt-sym">$</span>
-          <code id="main-install-cmd">pip install git+https://github.com/ishwarsuthar18/NLCE.git</code>
+          <code id="main-install-cmd">pip install nlce-cli</code>
           <button class="copy-btn" onclick="copyMainInstall()">
             <svg class="svg-icon" style="width: 14px; height: 14px; color: #fff" viewBox="0 0 24 24">
               <path
@@ -796,37 +800,37 @@
     <section class="steps-section" id="quickstart">
       <div class="section-headline">
         <h2>Quickstart</h2>
-        <p>Three clean steps to integrate into your terminal workflow.</p>
+        <p>Install nlce-cli from PyPI, then use the nlce command in PowerShell.</p>
       </div>
 
       <div class="steps-wrapper">
         <div class="step-box">
           <div class="step-index">01. INSTALL</div>
           <h3 class="step-heading">Install NLCE</h3>
-          <p class="step-detail">Install from GitHub with Python 3.12+ and Git.</p>
+          <p class="step-detail">Use Python 3.12 or later on Windows. Install Git for Git commands.</p>
           <div class="step-codebox">
-            <code>pip install git+https://github.com/ishwarsuthar18/NLCE.git</code>
-            <button class="step-copy-btn" onclick="copySnippetText('pip install git+https://github.com/ishwarsuthar18/NLCE.git', this)">copy</button>
+            <code>pip install nlce-cli</code>
+            <button class="step-copy-btn" onclick="copySnippetText(this.previousElementSibling.textContent, this)">copy</button>
           </div>
         </div>
 
         <div class="step-box">
-          <div class="step-index">02. ONBOARD</div>
-          <h3 class="step-heading">Configure API Key</h3>
-          <p class="step-detail">Saves to system AppData without writing secrets to your repository.</p>
+          <div class="step-index">02. TRY IT</div>
+          <h3 class="step-heading">List Python files</h3>
+          <p class="step-detail">Run this inside a project folder. This built-in command works without an API key.</p>
+          <div class="step-codebox">
+            <code>nlce "list all python files"</code>
+            <button class="step-copy-btn" onclick="copySnippetText(this.previousElementSibling.textContent, this)">copy</button>
+          </div>
+        </div>
+
+        <div class="step-box">
+          <div class="step-index">03. OPTIONAL</div>
+          <h3 class="step-heading">Connect Gemini</h3>
+          <p class="step-detail">Get a key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> for AI planning. Paste it only at the terminal prompt.</p>
           <div class="step-codebox">
             <code>nlce config set-key</code>
-            <button class="step-copy-btn" onclick="copySnippetText('nlce config set-key', this)">copy</button>
-          </div>
-        </div>
-
-        <div class="step-box">
-          <div class="step-index">03. EXECUTE</div>
-          <h3 class="step-heading">Run Any Task</h3>
-          <p class="step-detail">NLCE translates your intent, verifies safety policy, and executes.</p>
-          <div class="step-codebox">
-            <code>nlce "Do the task"</code>
-            <button class="step-copy-btn" onclick="copySnippetText('nlce &quot;Do the task&quot;', this)">copy</button>
+            <button class="step-copy-btn" onclick="copySnippetText(this.previousElementSibling.textContent, this)">copy</button>
           </div>
         </div>
       </div>
@@ -848,7 +852,7 @@
           </div>
         </a>
 
-        <a href="https://github.com/ishwarsuthar18/NLCE#install" target="_blank" rel="noopener" class="resource-link">
+        <a href="https://pypi.org/project/nlce-cli/" target="_blank" rel="noopener" class="resource-link">
           <div class="resource-icon-wrapper">
             <svg class="svg-icon" viewBox="0 0 24 24">
               <path
@@ -856,8 +860,8 @@
             </svg>
           </div>
           <div class="resource-meta">
-            <h4>Installation guide</h4>
-            <span>NLCE v0.1.1</span>
+            <h4>PyPI package</h4>
+            <span>nlce-cli v0.1.1</span>
           </div>
         </a>
 
@@ -920,51 +924,70 @@
     // 5 Genuine Commands & Outputs (macOS Styled)
     const scenarios = [
       {
-        command: 'nlce "list all python files in the src"',
-        lines: [
-          { text: "scripts/evaluate_llm.py\n", class: "term-out" },
-          { text: "src/nlce/__init__.py\n", class: "term-out" },
-          { text: "src/nlce/cli/main.py\n", class: "term-out" },
-          { text: "src/nlce/executor/powershell.py\n", class: "term-out" },
-          { text: "src/nlce/llm/gemini.py\n", class: "term-out" },
-          { text: "src/nlce/safety/policy.py\n", class: "term-out" },
-          { text: "tests/unit/test_cli.py\n", class: "term-out" },
-          { text: "tests/unit/test_gemini_planner.py\n", class: "term-out" },
-          { text: "42 files listed.\n", class: "term-success" }
+        "command": "nlce \"list all python files\"",
+        "lines": [
+          {
+            "text": "src\\main.py\n",
+            "class": "term-success"
+          },
+          {
+            "text": "src\\search.py\n",
+            "class": "term-out"
+          },
+          {
+            "text": "tests\\test_search.py\n",
+            "class": "term-out"
+          }
         ]
       },
       {
-        command: 'nlce "show git status and branch"',
-        lines: [
-          { text: "On branch feat/publish-prep\n", class: "term-out" },
-          { text: "Your branch is up to date with 'origin/feat/publish-prep'.\n\n", class: "term-out" },
-          { text: "nothing to commit, working tree clean\n", class: "term-success" }
+        "command": "nlce \"create src/report.py\" --dry-run",
+        "lines": [
+          {
+            "text": "Dry run only — no command executed.\n",
+            "class": "term-success"
+          },
+          {
+            "text": "\n",
+            "class": "term-out"
+          },
+          {
+            "text": "Proposed command:\n",
+            "class": "term-out"
+          },
+          {
+            "text": "New-Item -ItemType File -Path \".\\src\\report.py\"\n",
+            "class": "term-out"
+          },
+          {
+            "text": "\n",
+            "class": "term-out"
+          },
+          {
+            "text": "Effect:\n",
+            "class": "term-out"
+          },
+          {
+            "text": "Creates a new empty Python file in the current workspace.\n",
+            "class": "term-out"
+          }
         ]
       },
       {
-        command: 'nlce "clean dist folder" --dry-run',
-        lines: [
-          { text: "Dry run only — no command executed.\n\n", class: "term-warn" },
-          { text: "Proposed command:\n", class: "term-out" },
-          { text: "rm -rf ./dist/*\n\n", class: "term-cmd" },
-          { text: "Effect:\n", class: "term-out" },
-          { text: "Deletes build distribution packages without affecting source files.\n", class: "term-out" }
-        ]
-      },
-      {
-        command: 'nlce config set-key',
-        lines: [
-          { text: "Enter your Gemini API key: ****************************************\n", class: "term-out" },
-          { text: "Saved GEMINI_API_KEY to %APPDATA%/NLCE/.env\n", class: "term-success" },
-          { text: "Model: gemini-3.1-flash-lite\n", class: "term-out" },
-          { text: "Setup completed.\n", class: "term-success" }
-        ]
-      },
-      {
-        command: 'nlce "count lines of python code in src"',
-        lines: [
-          { text: "find src -name \"*.py\" -exec wc -l {} + | awk '{s+=$1} END {print s}'\n", class: "term-cmd" },
-          { text: "3240\n", class: "term-success" }
+        "command": "nlce \"git status\"",
+        "lines": [
+          {
+            "text": "## main...origin/main\n",
+            "class": "term-success"
+          },
+          {
+            "text": " M src/search.py\n",
+            "class": "term-out"
+          },
+          {
+            "text": "?? tests/test_search.py\n",
+            "class": "term-out"
+          }
         ]
       }
     ];
@@ -986,7 +1009,7 @@
 
       const scenario = scenarios[currentScenarioIdx];
 
-      // Insert macOS Terminal prompt
+      // Insert PowerShell prompt
       const promptSpan = document.createElement('span');
       promptSpan.className = 'term-prompt';
       promptSpan.textContent = 'PS ~/NLCE> ';
